@@ -24,7 +24,7 @@ if(b=q('[data-g]')){$$('[data-g]').forEach(x=>x.classList.toggle('on',x===b));$(
 if(q('.vid')){const v=$('video',S[i]),s=$('.snd',S[i]);if(v.muted){v.muted=false;v.currentTime=0;v.play();s.textContent='Vypnúť zvuk'}else mute(v);return}
 if(q('#pv'))return pv();if(q('#nx'))return nx();
 if(b=q('[data-flt]')){const w=$('.wall',S[i]),on=!b.classList.contains('on');$$('[data-flt]').forEach(x=>x.classList.toggle('on',on&&x===b));w.dataset.f=on?b.dataset.flt:'';return}
-if(b=q('[data-wall]')){const g=$('.wall img',S[i]),o=g.src.includes('nove');g.src=o?g.src.replace('nove7','stare'):g.src.replace('stare','nove7');b.textContent=o?'Ukáž nové':'Ukáž staré';return}
+if(b=q('[data-wall]')){const g=$('.wall img',S[i]),o=g.src.includes('nove');g.src=o?g.src.replace('nove9','stare'):g.src.replace('stare','nove9');b.textContent=o?'Ukáž nové':'Ukáž staré';return}
 if(b=q('[data-grid]')){const o=$('.gw',S[i]).classList.toggle('off');b.textContent=o?'Zapni safe zone':'Vypni safe zone';return}
 if(q('#ovb')){$$('[data-go]').forEach(x=>x.classList.toggle('cur',+x.dataset.go===i+1));open(ov);const c=$('.cur',ov);c&&c.scrollIntoView({block:'center'});return}
 if(q('#fs'))return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
