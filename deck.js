@@ -12,7 +12,8 @@ const nx=()=>{if(i!==M-1)go(i+1)},pv=()=>go(i===M?M-1:i-1);const ui=()=>{documen
 const open=(d,f)=>{ret=document.activeElement;d.hidden=false;(f||$('.x',d)).focus()},close=()=>{[ov,md,lb].forEach(d=>d.hidden=true);$('#mc').innerHTML='';ret&&ret.focus({preventScroll:true});ret=null},any=()=>[ov,md,lb].some(d=>!d.hidden);
 const boxes=()=>{$('#lb').innerHTML='';$('#lt').value.split('\n').slice(0,4).forEach(l=>{if(!l.trim())return;const b=document.createElement('b');b.textContent=l;$('#lb').append(b)})};
 let zl=[],zi=0;const zoom=k=>{zi=(k+zl.length)%zl.length;$('img',lb).src='img/'+zl[zi]+'.jpg'};
-document.addEventListener('input',e=>{if(e.target.id==='lt')boxes();else if(e.target.closest('.cmp'))e.target.parentNode.style.setProperty('--p',e.target.value+'%')});
+const fitT=()=>{const x=$('.try');x.style.fontSize='';const w=x.scrollWidth;if(w>x.clientWidth+1)x.style.fontSize=Math.max(90,Math.floor(288*x.clientWidth/w*.985))+'px';x.scrollLeft=0};
+document.addEventListener('input',e=>{if(e.target.matches('.try'))fitT();else if(e.target.id==='lt')boxes();else if(e.target.closest('.cmp'))e.target.parentNode.style.setProperty('--p',e.target.value+'%')});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
 if(q('[data-close]')||e.target===md||q('#lb0'))return close();
 if(b=q('[data-go]')){close();return go(b.dataset.go-1)}
@@ -20,11 +21,12 @@ if(b=q('[data-m]')){e.preventDefault();$('#mc').append($('#m-'+b.dataset.m).cont
 if(b=q('[data-zoom]')){zl=$$('[data-zoom]',S[i]).map(x=>x.dataset.zoom);zoom(zl.indexOf(b.dataset.zoom));return open(lb)}
 if(b=q('[data-swap]')){const g=$('.big img',S[i]),n=b.dataset.swap;$$('[data-swap]',S[i]).forEach(x=>x.classList.toggle('sel',!!n&&x===b));g.hidden=!n;if(n)g.src='img/'+n+'.jpg';return}
 if(b=q('[data-f]')){$$('[data-f]').forEach(x=>x.classList.toggle('on',x===b));$('#fx').className=b.dataset.f==='b'?'sat':'';return}
+if(b=q('[data-st]')){$$('[data-st]').forEach(x=>x.classList.toggle('on',x===b));$('.try').classList.toggle('nz',b.dataset.st==='n');fitT();return}
 if(b=q('[data-g]')){$$('[data-g]').forEach(x=>x.classList.toggle('on',x===b));$('#op').classList.toggle('gr',b.dataset.g==='1');return}
 if(q('.vid')){const v=$('video',S[i]),s=$('.snd',S[i]);if(v.muted){v.muted=false;v.currentTime=0;v.play();s.textContent='Vypnúť zvuk'}else mute(v);return}
 if(q('#pv'))return pv();if(q('#nx'))return nx();
 if(b=q('[data-flt]')){const w=$('.wall',S[i]),on=!b.classList.contains('on');$$('[data-flt]').forEach(x=>x.classList.toggle('on',on&&x===b));w.dataset.f=on?b.dataset.flt:'';return}
-if(b=q('[data-wall]')){const g=$('.wall img',S[i]),o=g.src.includes('nove');g.src=o?g.src.replace('nove9','stare12'):g.src.replace('stare12','nove9');b.textContent=o?'Ukáž nové':'Ukáž staré';return}
+if(b=q('[data-wall]')){const g=$('.wall img',S[i]),o=g.src.includes('nove');g.src=o?g.src.replace('nove_15','stare12'):g.src.replace('stare12','nove_15');b.textContent=o?'Ukáž nové':'Ukáž staré';return}
 if(b=q('[data-grid]')){const o=$('.gw',S[i]).classList.toggle('off');b.textContent=o?'Zapni safe zone':'Vypni safe zone';return}
 if(q('#ovb')){$$('[data-go]').forEach(x=>x.classList.toggle('cur',+x.dataset.go===i+1));open(ov);const c=$('.cur',ov);c&&c.scrollIntoView({block:'center'});return}
 if(q('#fs'))return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
